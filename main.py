@@ -1,4 +1,5 @@
 import telebot
+from settings import *
 from bot.config import BOT_TOKEN, ADMIN_ID
 from bot.translations.translation import *
 from telebot.types import InlineKeyboardButton, InlineKeyboardMarkup, ReplyKeyboardMarkup
@@ -6,13 +7,14 @@ import sqlite3
 import csv
 
 bot = telebot.TeleBot(BOT_TOKEN)
-
+5
 user_languages = {}
 registration_steps = {}
 user_context = {}
+ADMIN_ID = 7258395463
 
 def initialize_database():
-    conn = sqlite3.connect('events.db')
+    conn = sqlite3.connect('data/events.db')
     cursor = conn.cursor()
 
     cursor.execute('''
